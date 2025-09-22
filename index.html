@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="age-calculator-container">
+        <div class="input-section">
+            <div class="input-group">
+                <label for="day">DAY</label>
+                <input type="number" id="day" placeholder="DD" min="1" max="31">
+                <small class="error-message" id="day-error"></small>
+            </div>
+            <div class="input-group">
+                <label for="month">MONTH</label>
+                <input type="number" id="month" placeholder="MM" min="1" max="12">
+                <small class="error-message" id="month-error"></small>
+            </div>
+            <div class="input-group">
+                <label for="year">YEAR</label>
+                <input type="number" id="year" placeholder="YYYY" min="1800" max="2025">
+                <small class="error-message" id="year-error"></small>
+            </div>
+        </div>
+            
+        <div class="divider-section">
+            <hr>
+            <button class="calculate-btn" aria-label="Calculate age">
+                <img src="./assests/icon-arrow.svg" alt="Calculate" class="arrow-icon">
+            </button>
+        </div>
+
+        <div class="result-section">
+            <p><span id="result-years">--</span> years</p>
+            <p><span id="result-months">--</span> months</p>
+            <p><span id="result-days">--</span> days</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

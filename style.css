@@ -1,0 +1,224 @@
+:root {
+    --purple: hsl(259, 100%, 65%);
+    --light-red: hsl(0, 100%, 67%);
+
+    --white: hsl(0, 0%, 100%);
+    --off-white: hsl(0, 0%, 94%);
+    --light-grey: hsl(0, 0%, 86%);
+    --smokey-grey: hsl(0, 1%, 44%);
+    --off-black: hsl(0, 0%, 8%);
+
+    /* Font sizes */
+    --fs-label: 0.8em; /* Roughly 12px for desktop */
+    --fs-input: 1.5em; /* Roughly 24px */
+    --fs-result-num: 3.5em; /* Roughly 56px */
+    --fs-result-text: 3.5em;
+
+    /* Font weights */
+    --fw-regular: 400;
+    --fw-bold: 700;
+    --fw-extrabold-italic: 800;
+}
+
+/* Base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--off-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.age-calculator-container {
+    background-color: var(--white);
+    padding: 50px;
+    border-radius: 20px 20px 150px 20px; /* Top-left, Top-right, Bottom-right, Bottom-left */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 800px;
+}
+
+/* Input Section */
+.input-section {
+    display: flex;
+    gap: 30px; 
+    margin-bottom: 50px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.input-group label {
+    color: var(--smokey-grey);
+    font-size: var(--fs-label);
+    font-weight: var(--fw-bold);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 160px; /* Fixed width for desktop */
+    padding: 15px 20px;
+    border: 1px solid var(--light-grey);
+    border-radius: 8px;
+    font-size: var(--fs-input);
+    font-weight: var(--fw-bold);
+    color: var(--off-black);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--purple);
+}
+
+.input-group input::placeholder {
+    color: var(--light-grey);
+}
+
+/* Error states */
+.input-group.error label {
+    color: var(--light-red);
+}
+
+.input-group.error input {
+    border-color: var(--light-red);
+}
+
+.error-message {
+    color: var(--light-red);
+    font-size: 0.7em; /* Smaller error text */
+    font-style: italic;
+    margin-top: 5px;
+    visibility: hidden; /* Hidden by default */
+    position: absolute;
+    bottom: -25px; /* Position below the input */
+    left: 0;
+}
+
+.input-group.error .error-message {
+    visibility: visible;
+}
+
+
+/* Divider and Button Section */
+.divider-section {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.divider-section hr {
+    flex-grow: 1;
+    border: none;
+    border-top: 1px solid var(--light-grey);
+}
+
+.calculate-btn {
+    background-color: var(--purple);
+    border: none;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0; /* Prevent button from shrinking */
+    margin-left: -45px; /* Half of its width to center over the line */
+}
+
+.calculate-btn:hover {
+    background-color: var(--off-black);
+}
+
+.arrow-icon {
+    width: 40px; /* Adjust size of arrow if needed */
+    height: auto;
+}
+
+/* Result Section */
+.result-section p {
+    font-size: var(--fs-result-text);
+    font-weight: var(--fw-extrabold-italic);
+    line-height: 1.1;
+    color: var(--off-black);
+}
+
+.result-section p span {
+    color: var(--purple);
+}
+
+
+/* Media Query for Mobile View */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+        align-items: flex-start; /* Align to top on mobile */
+    }
+
+    .age-calculator-container {
+        height: 80vh;
+        /* margin-top: 170px; */
+        padding: 30px;
+        border-radius: 20px 20px 100px 20px; /* Adjust bottom-right radius for mobile */
+    }
+
+    .input-section {
+        flex-direction: row; /* Still row, but gap and input width will adjust */
+        gap: 15px;
+        margin-bottom: 70px; /* More space for the button to sit in */
+    }
+
+    .input-group input {
+        width: 100%; /* Take full width within its group */
+        max-width: 100px; /* Set a max-width for better control */
+        font-size: 1.2em;
+        padding: 10px 15px;
+    }
+
+    .input-group label {
+        font-size: 0.9em;
+    }
+
+    .error-message {
+        font-size: 0.6em;
+        bottom: -20px;
+    }
+
+    .divider-section {
+        justify-content: center; /* Center the button */
+        margin-bottom: 30px;
+    }
+
+    .calculate-btn {
+        position: absolute; /* Position button independently */
+        top: 0; /* Align to the top of its parent */
+        transform: translateY(-50%); /* Move up by half its height to center vertically on the line */
+        margin-left: 0; /* Remove fixed margin-left */
+        width: 60px; /* Smaller button on mobile */
+        height: 60px;
+    }
+
+    .arrow-icon {
+        width: 25px; /* Smaller arrow icon */
+    }
+
+    .result-section p {
+        font-size: 2.5em; /* Smaller font for results on mobile */
+    }
+}
